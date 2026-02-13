@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hearts Day</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="floating-hearts"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Happy Hearts Day ❤️</h1>
+  <p>To My Favorite DJ & My Greatest Love</p>
+  <button onclick="openGift()">Open Your Gift</button>
+</section>
+
+<!-- GIFT BOX -->
+<section class="gift-box" id="giftBox" style="display:none;">
+  <h2>Gift Box</h2>
+
+  <div class="cards">
+    <div class="card" onclick="openPanel('lovePanel')">💌 Love Letter</div>
+    <div class="card" onclick="openPanel('memoriesPanel')">📸 Memories</div>
+    <div class="card" onclick="openPanel('playlistPanel')">🎵 Playlist</div>
+    <div class="card" onclick="openPanel('djPanel')">🎧 DJ Life</div>
+    <!-- <div class="card" onclick="openPanel('surprisePanel')">🎁 Surprise</div> -->
+  </div>
+</section>
+
+<!-- PANELS -->
+<section class="panels">
+
+<div class="panel" id="lovePanel" style="display:none;">
+  <h3>❤️ My One and Only</h3>
+  <p id="loveText"></p>
+</div>
+
+<div class="panel" id="memoriesPanel" style="display:none;">
+  <h3>📸 Our Memories</h3>
+  <img src="image/S1.png">
+  <img src="image/S2.png">
+  <img src="image/S3.png">
+  <img src="image/S4.png">
+  <img src="image/S5.png">
+  <img src="image/S6.png">
+  <!-- <img src="images/photo2.jpg"> -->
+</div>
+
+<div class="panel" id="playlistPanel" style="display:none;">
+  <h3>🎧 Our Playlist</h3>
+
+  <div class="music-player">
+    <p id="nowPlaying">Now Playing: None</p>
+
+    <audio id="audioPlayer" controls></audio>
+
+    <ul class="playlist">
+      <li onclick="playSong('music/Kodaline - The One .mp3','The One - Kodaline')">▶ The One – Kodaline</li>
+      <li onclick="playSong('music/Dave Barnes - God Gave Me You.mp3','God Gave Me You - Dave Barnes')">▶ God Gave Me You - Dave Barnes</li>
+      <li onclick="playSong('music/Grow Old With You.mp3','Grow Old With You')">▶ Grow Old With You</li>
+    </ul>
+  </div>
+</div>
+
+
+
+<div class="panel" id="djPanel" style="display:none;">
+  <h3>🎧 DJ Moments</h3>
+  <p>I love seeing you doing what you love—mixing music and lighting up the crowd.</p>
+  <p>Your passion is inspiring.</p>
+<video width="320" height="640" autoplay muted>
+  <source src="image/dj.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+</div>
+
+<div class="panel" id="surprisePanel" style="display:none;">
+  <h3>🎁 Your Surprise</h3>
+  <p>Romantic Dinner Date 🍽</p>
+</div>
+
+</section>
+
+<script>
+
+// Gift Box Show
+function openGift() {
+  const gift = document.getElementById("giftBox");
+  gift.style.display = "block";
+  gift.classList.add("fadeIn");
+  gift.scrollIntoView({behavior:"smooth"});
+}
+
+// Panel Control
+function openPanel(panelId) {
+  const panels = document.querySelectorAll(".panel");
+  panels.forEach(p => p.style.display = "none");
+
+  const selected = document.getElementById(panelId);
+  selected.style.display = "block";
+
+  if(panelId === "lovePanel" && !typed){
+    typeWriter();
+    typed = true;
+  }
+}
+
+// Typing Love Letter
+const message = `To: Bespren Max,
+
+Happy Hearts Day ❤️
+
+I just want you to know how proud I am of you. Every day, you inspire people in so many ways guiding your 
+students as a dedicated professor and bringing energy and happiness to others through your music as a DJ. 
+Seeing your passion, your hard work, and the way you care about what you do makes me admire you even more.
+
+You are not only talented and strong, but also kind, patient, and full of warmth. Being with you makes 
+ordinary days feel special, and every moment we share becomes a memory I treasure.
+
+Thank you for being my partner, my inspiration, and my happiness. I’m grateful for every laugh, every conversation,
+and every little moment we spend together. I may not always find the perfect words, but my heart knows one thing 
+for sure I love you deeply, and I will always cherish what we have.
+
+Happy Hearts Day, my love.
+Here’s to more memories, more laughter, and more beautiful moments together.
+
+Forever yours,
+Zinjie`;
+let typed = false;
+
+function typeWriter() {
+  let i = 0;
+  const target = document.getElementById("loveText");
+  function typing() {
+    if (i < message.length) {
+      target.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typing, 35);
+    }
+  }
+  typing();
+}
+
+// Floating Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+  document.querySelector(".floating-hearts").appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+setInterval(createHeart, 400);
+// for player
+function playSong(file, title) {
+  const player = document.getElementById("audioPlayer");
+  const nowPlaying = document.getElementById("nowPlaying");
+
+  player.src = file;
+  player.play();
+  nowPlaying.textContent = "Now Playing: " + title;
+}
+
+</script>
+
+</body>
+</html>
